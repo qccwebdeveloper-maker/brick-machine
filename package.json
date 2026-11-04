@@ -1,0 +1,32 @@
+{
+  "name": "brick-machine",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "next dev",
+    "build": "next build",
+    "export": "node scripts/export.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qccwebdeveloper-maker/brick-machine.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/qccwebdeveloper-maker/brick-machine/issues"
+  },
+  "homepage": "https://github.com/qccwebdeveloper-maker/brick-machine#readme",
+  "devDependencies": {
+    "pg": "^8.23.1"
+  },
+  "dependencies": {
+    "next": "^16.4.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

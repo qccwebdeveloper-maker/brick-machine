@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "brick-making-machine",
+    "name": "Brick Making Machine",
+    "count": 180
+  },
+  {
+    "slug": "brick-mold",
+    "name": "Brick Mold",
+    "count": 81
+  },
+  {
+    "slug": "brick-breaking-machine",
+    "name": "Brick Breaking Machine",
+    "count": 24
+  },
+  {
+    "slug": "brick-crusher",
+    "name": "Brick Crusher",
+    "count": 18
+  }
+]
