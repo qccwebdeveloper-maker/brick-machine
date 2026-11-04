@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import SellerLogo from '../components/SellerLogo';
 import { site } from '../site.config';
-import { getTypes, getProducts, getSellers, sellerPath, sellerLocation } from '../lib/data';
+import { getTypes, getProducts, getSellers, sellerPath, sellerLocation, productPath } from '../lib/data';
 import EnquiryForm from '../components/EnquiryForm';
 import ProductCard from '../components/ProductCard';
 
@@ -24,28 +24,45 @@ export const metadata = {
 export default function Home() {
   const types = getTypes();
   const sellers = getSellers().filter((s) => s.phone || s.city).slice(0, 8);
+  const featured = ['brick-making-machine', 'fly-ash-brick-making-machine', 'interlocking-brick-making-machine', 'brick-mold']
+    .map((t) => getProducts(t).find((p) => p.images[0])).filter(Boolean);
+  const topTypes = [...types].sort((a, b) => b.count - a.count).slice(0, 4);
   return (
     <>
-      <section className="hero">
-        <div className="wrap grid">
-          <div className="hero-copy">
-            <span className="hero-badge">{getSellers().length}+ Verified Manufacturers</span>
-            <h1>Brick Making Machine, Brick Mould, Breaking Machine &amp; Crusher <em>Manufacturers in India</em></h1>
-            <p>Compare prices and specifications from {getSellers().length}+ manufacturers and suppliers across India. Send one enquiry and get quotes directly.</p>
+      <section className="banner">
+        <div className="wrap banner-grid">
+          <div className="banner-copy">
+            <h1>Brick Making Machine <em>Suppliers in India</em></h1>
+            <p>Compare features, specifications and prices of brick making machines, moulds, breakers and crushers — then get quotes straight from the manufacturer.</p>
             <div className="hero-actions">
-              <a className="btn" href="#products">Browse Products</a>
-              <Link className="btn ghost" href="/manufacturers/">View Manufacturers</Link>
+              <Link className="btn" href="/brick-making-machine/">View Catalogue</Link>
+              <Link className="btn ghost" href="#enquiry-home">Get Best Price</Link>
             </div>
           </div>
-          <EnquiryForm />
+          <div className="banner-photos">
+            {featured.map((p) => (
+              <Link key={p.id} href={productPath(p)}>
+                <img src={p.images[0]} alt={p.name} />
+                <span>{p.name}</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
+      <div className="wrap intro">
+        <div className="intro-copy">
+          <p>Looking to buy a brick making machine, brick mould, breaking machine or crusher? Compare prices and specifications from {getSellers().length}+ manufacturers and suppliers across India, and send one enquiry to get quotes directly.</p>
+          <p>Brick making machines are widely used in the construction industry to produce clay, fly ash, cement and concrete bricks and blocks, from small manual units to fully automatic plants.</p>
+          <ul className="ticks">
+            <li>{getSellers().length}+ manufacturers and suppliers</li>
+            <li>{types.reduce((n, t) => n + t.count, 0)}+ products with prices and specifications</li>
+            <li>Free enquiries — no registration needed</li>
+          </ul>
+          <Link className="btn" href="#products">Browse Products</Link>
+        </div>
+        <div id="enquiry-home"><EnquiryForm /></div>
+      </div>
       <div className="wrap">
-        <h2 className="sec">Brick Making Machine Manufacturers &amp; Suppliers in India</h2>
-        <p className="muted" style={{ fontSize: '1rem', margin: 0 }}>
-          Compare brick making machine price and specifications from {getSellers().length}+ verified manufacturers and get quotes with one enquiry.
-        </p>
-
         <h2 className="sec" id="products">Browse Products</h2>
         <div className="types">
           {types.map((t) => (
@@ -55,7 +72,7 @@ export default function Home() {
             </Link>
           ))}
         </div>
-        {types.map((t) => (
+        {topTypes.map((t) => (
           <section key={t.slug}>
             <h2 className="sec">{t.name}<Link href={`/${t.slug}/`}>View All →</Link></h2>
             <div className="grid-cards">
@@ -63,7 +80,7 @@ export default function Home() {
             </div>
           </section>
         ))}
-        <h2 className="sec">Manufacturers<Link href="/manufacturers/">View All →</Link></h2>
+        <h2 className="sec">Companies<Link href="/manufacturers/">View All →</Link></h2>
         <div className="grid-cards">
           {sellers.map((s) => (
             <Link key={s.id} href={sellerPath(s)} className="card seller">

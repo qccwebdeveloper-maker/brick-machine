@@ -4,6 +4,7 @@ import { getSellers, getSellerByParam, getSellerProducts, getType, sellerPath, s
 import ProductCard from '../../../components/ProductCard';
 import SellerLogo from '../../../components/SellerLogo';
 import EnquiryForm from '../../../components/EnquiryForm';
+import Breadcrumbs from '../../../components/Breadcrumbs';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => getSellers().map((s) => ({ seller: sellerPath(s).split('/')[2] }));
@@ -34,6 +35,7 @@ export default async function SellerPage({ params }) {
 
   return (
     <div className="wrap">
+      <Breadcrumbs items={[{ name: 'Companies', href: '/manufacturers/' }, { name: s.companyName }]} />
       <div className="detail">
         <div className="sp-main">
           <div className="card sp-head">

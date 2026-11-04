@@ -3,6 +3,7 @@ import { site } from '../../site.config';
 import { getTypes, getType, getProducts } from '../../lib/data';
 import ProductCard from '../../components/ProductCard';
 import EnquiryForm from '../../components/EnquiryForm';
+import Breadcrumbs from '../../components/Breadcrumbs';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => getTypes().map((t) => ({ type: t.slug }));
@@ -22,7 +23,7 @@ export default async function TypePage({ params }) {
   const products = getProducts(t.slug);
   return (
     <div className="wrap">
-      <div className="crumbs">Home / {t.name}</div>
+      <Breadcrumbs items={[{ name: t.name }]} />
       <h1>{t.name}</h1>
       <p className="muted">{products.length} products from verified manufacturers and suppliers.</p>
       <div className="grid-cards">{products.map((p) => <ProductCard key={p.id} p={p} />)}</div>

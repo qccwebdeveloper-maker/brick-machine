@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { site } from '../../../site.config';
 import SellerLogo from '../../../components/SellerLogo';
 import { getTypes, getType, getProducts, getProductByParam, productPath, getSeller, sellerPath, sellerLocation, formatPrice, humanize } from '../../../lib/data';
+import Breadcrumbs from '../../../components/Breadcrumbs';
 import EnquiryForm from '../../../components/EnquiryForm';
 import Gallery from '../../../components/Gallery';
 import ProductCard from '../../../components/ProductCard';
@@ -46,9 +47,7 @@ export default async function ProductPage({ params }) {
 
   const keySpec = [...extra, ...spec.map(([k, v]) => [humanize(k), String(v)])].slice(0, 8);
   const similar = getProducts(type).filter((x) => x.id !== p.id && x.images.length).slice(0, 4);
-  const crumbs = (
-    <div className="crumbs"><Link href="/">Home</Link> / <Link href={`/${t.slug}/`}>{t.name}</Link> / {p.name}</div>
-  );
+  const crumbs = <Breadcrumbs items={[{ name: t.name, href: `/${t.slug}/` }, { name: p.name }]} />;
 
   return (
     <div className="wrap">
@@ -114,7 +113,7 @@ export default async function ProductPage({ params }) {
           <div className="grid-cards">{similar.map((x) => <ProductCard key={x.id} p={x} />)}</div>
         </>
       )}
-      {crumbs}
+      <Breadcrumbs items={[{ name: t.name, href: `/${t.slug}/` }, { name: p.name }]} schema={false} />
     </div>
   );
 }

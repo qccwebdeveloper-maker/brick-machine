@@ -98,7 +98,7 @@ export default function AboutUs() {
           </div>
           <div className="actions">
             <a className="btn" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>Call {site.phone}</a>
-            <Link className="btn alt" href="/manufacturers/">View Manufacturers</Link>
+            <Link className="btn alt" href="/manufacturers/">View Companies</Link>
           </div>
         </div>
       </div>

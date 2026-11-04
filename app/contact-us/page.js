@@ -9,10 +9,10 @@ export const metadata = {
 
 export default function ContactUs() {
   const tel = site.phone.replace(/[^+\d]/g, '');
-  const wa = site.phone.replace(/\D/g, '');
+  const wa = site.whatsapp.replace(/\D/g, '');
   const items = [
     { label: 'Call Us', value: site.phone, href: `tel:${tel}`, note: 'Mon – Sat, 9:00 AM – 6:00 PM' },
-    { label: 'WhatsApp', value: 'Chat with us', href: `https://wa.me/${wa}`, note: 'Quick replies on WhatsApp' },
+    { label: 'WhatsApp', value: site.whatsapp, href: `https://wa.me/${wa}`, note: 'Quick replies on WhatsApp' },
     { label: 'Email', value: site.email, href: `mailto:${site.email}`, note: 'We reply within 24 hours' },
   ];
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Breadcrumbs from '../../components/Breadcrumbs';
 import SellerLogo from '../../components/SellerLogo';
 import { getSellers, getSellerProducts, sellerPath, sellerLocation } from '../../lib/data';
 
@@ -8,7 +9,8 @@ export default function Manufacturers() {
   const sellers = getSellers().slice().sort((a, b) => a.companyName.localeCompare(b.companyName));
   return (
     <div className="wrap">
-      <h1>Manufacturers & Suppliers</h1>
+      <Breadcrumbs items={[{ name: 'Companies' }]} />
+      <h1>Companies – Manufacturers & Suppliers</h1>
       <div className="grid-cards">
         {sellers.map((s) => (
           <Link key={s.id} href={sellerPath(s)} className="card seller">
