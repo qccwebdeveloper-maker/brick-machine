@@ -117,6 +117,7 @@ header.site .wrap { min-height:68px; }
 header.site .brand { font-weight:800; font-size:1.3rem; letter-spacing:-.02em; }
 header.site .brand { display:flex; align-items:center; }
 header.site .brand img { display:block; height:56px; width:auto; }
+footer.site .foot-logo { display:block; height:64px; width:auto; margin-bottom:12px; }
 header.site nav { gap:6px; font-size:.95rem; font-weight:500; }
 header.site nav a { padding:8px 12px; border-radius:8px; transition:background .2s,color .2s; }
 header.site nav a:hover { background:rgba(255,255,255,.1); color:#fff; }

@@ -38,7 +38,9 @@ export default function RootLayout({ children }) {
         <footer className="site">
           <div className="wrap cols">
             <div className="foot-brand">
-              <h4>{site.name}</h4>
+              <Link href="/" aria-label={site.name}>
+                <img className="foot-logo" src="/logo.png" alt={site.name} width="640" height="218" />
+              </Link>
               <p>{site.tagline}.</p>
               <p>Compare prices, specifications and suppliers for brick making machines, brick moulds, breaking machines and crushers across India — and send one enquiry to get quotes directly from the manufacturer.</p>
             </div>
