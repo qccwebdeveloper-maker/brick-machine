@@ -194,3 +194,14 @@ footer.site a { transition:color .2s; }
 .sp-chips a span { background:var(--accent); color:var(--primary); border-radius:999px; padding:1px 8px; font-size:.78rem; margin-left:4px; }
 .sp-aside { position:sticky; top:88px; align-self:start; }
 .detail > .sp-main { background:none; border:0; padding:0; box-shadow:none; }
+
+.dd { position:relative; }
+.dd-btn { display:inline-block; padding:8px 12px; border-radius:8px; cursor:pointer; }
+.dd:hover .dd-btn { background:rgba(255,255,255,.1); }
+.dd-menu { display:none; position:absolute; top:100%; left:0; background:#fff; color:var(--text); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); padding:8px; min-width:300px; max-height:70vh; overflow:auto; z-index:50; }
+.dd:hover .dd-menu, .dd:focus-within .dd-menu { display:block; }
+.dd-menu a { display:block; padding:8px 12px; border-radius:6px; color:var(--text); }
+.dd-menu a:hover { background:#f1f4f8; color:var(--cta); }
+.foot-products { grid-column:span 2; }
+.foot-products h4 + div { }
+@media (min-width:700px){ .foot-products { columns:2; column-gap:24px; } .foot-products h4 { column-span:all; } }

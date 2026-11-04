@@ -21,7 +21,12 @@ export default function RootLayout({ children }) {
           <div className="wrap">
             <Link className="brand" href="/">{site.name}</Link>
             <nav>
-              {types.map((t) => <Link key={t.slug} href={`/${t.slug}/`}>{t.name}</Link>)}
+              <div className="dd">
+                <span className="dd-btn">Products ▾</span>
+                <div className="dd-menu">
+                  {types.map((t) => <Link key={t.slug} href={`/${t.slug}/`}>{t.name}</Link>)}
+                </div>
+              </div>
               <Link href="/manufacturers/">Manufacturers</Link>
             </nav>
           </div>
@@ -30,7 +35,7 @@ export default function RootLayout({ children }) {
         <footer className="site">
           <div className="wrap cols">
             <div><h4>{site.name}</h4><p>{site.tagline}</p></div>
-            <div><h4>Products</h4>{types.map((t) => <div key={t.slug}><Link href={`/${t.slug}/`}>{t.name}</Link></div>)}</div>
+            <div className="foot-products"><h4>Products</h4>{types.map((t) => <div key={t.slug}><Link href={`/${t.slug}/`}>{t.name}</Link></div>)}</div>
             <div><h4>Company</h4><div><Link href="/about-us/">About Us</Link></div><div><Link href="/contact-us/">Contact Us</Link></div><div><Link href="/manufacturers/">Manufacturers</Link></div></div>
             <div><h4>Contact</h4><div>{site.phone}</div><div>{site.email}</div></div>
           </div>

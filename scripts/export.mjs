@@ -4,7 +4,14 @@ import pg from 'pg';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const TYPE_SLUGS = ['brick-making-machine', 'brick-mold', 'brick-breaking-machine', 'brick-crusher'];
+const TYPE_SLUGS = [
+  'brick-making-machine', 'fly-ash-brick-making-machine', 'fully-automatic-brick-making-machine',
+  'manual-brick-making-machine', 'semi-automatic-brick-making-machine', 'automatic-brick-making-vehicle',
+  'cement-brick-making-machine', 'clay-brick-making-machine', 'clc-brick-making-machine',
+  'concrete-brick-making-machine', 'hollow-brick-machine', 'hydraulic-brick-making-machine',
+  'interlocking-brick-making-machine', 'rotary-brick-machine', 'rotary-fly-ash-brick-making-machine',
+  'brick-mold', 'brick-breaking-machine', 'brick-crusher',
+];
 const SUB_SLUG = 'building-construction-machines';
 
 const DATA_DIR = path.resolve('data');
