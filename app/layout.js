@@ -5,6 +5,7 @@ import { site } from '../site.config';
 import { getTypes } from '../lib/data';
 import { PhoneIcon, MailIcon, WhatsAppIcon } from '../components/Icons';
 import ScrollToTop from '../components/ScrollToTop';
+import ProductsDropdown from '../components/ProductsDropdown';
 
 const font = Plus_Jakarta_Sans({ subsets: ['latin'], display: 'swap', variable: '--font' });
 
@@ -22,16 +23,13 @@ export default function RootLayout({ children }) {
         <ScrollToTop />
         <header className="site">
           <div className="wrap">
-            <Link className="brand" href="/">{site.name}</Link>
+            <Link className="brand" href="/" aria-label={site.name}>
+              <img src="/logo.png" alt={site.name} width="640" height="218" />
+            </Link>
             <nav>
               <Link href="/">Home</Link>
               <Link href="/brick-making-machine/">Brick Making Machines</Link>
-              <div className="dd">
-                <span className="dd-btn" tabIndex={0}>Products <i className="caret" /></span>
-                <div className="dd-menu">
-                  {types.map((t) => <Link key={t.slug} href={`/${t.slug}/`}>{t.name}</Link>)}
-                </div>
-              </div>
+              <ProductsDropdown types={types} />
               <Link href="/manufacturers/">Companies</Link>
             </nav>
           </div>

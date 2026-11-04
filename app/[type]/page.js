@@ -27,8 +27,7 @@ export default async function TypePage({ params }) {
       <h1>{t.name}</h1>
       <p className="muted">{products.length} products from verified manufacturers and suppliers.</p>
       <div className="grid-cards">{products.map((p) => <ProductCard key={p.id} p={p} />)}</div>
-      <h2 className="sec">Can’t find what you need?</h2>
-      <div style={{ maxWidth: 480 }}><EnquiryForm title={`Enquire about ${t.name}`} product={t.name} productType={t.name} /></div>
+      <div style={{ maxWidth: 480, margin: '0 auto' }}><EnquiryForm title={`Enquire about ${t.name}`} product={t.name} productType={t.name} /></div>
     </div>
   );
 }

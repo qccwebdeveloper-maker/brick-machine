@@ -115,6 +115,8 @@ h1,h2,h3,h4 { letter-spacing:-.01em; }
 header.site { background:rgba(15,44,77,.96); backdrop-filter:blur(8px); box-shadow:0 2px 12px rgba(0,0,0,.15); }
 header.site .wrap { min-height:68px; }
 header.site .brand { font-weight:800; font-size:1.3rem; letter-spacing:-.02em; }
+header.site .brand { display:flex; align-items:center; }
+header.site .brand img { display:block; height:56px; width:auto; }
 header.site nav { gap:6px; font-size:.95rem; font-weight:500; }
 header.site nav a { padding:8px 12px; border-radius:8px; transition:background .2s,color .2s; }
 header.site nav a:hover { background:rgba(255,255,255,.1); color:#fff; }
@@ -241,6 +243,13 @@ header.site nav a:hover, .dd:hover .dd-btn { background:rgba(255,255,255,.12); c
 .ticks li { padding:6px 0 6px 28px; position:relative; font-weight:600; }
 .ticks li::before { content:'✓'; position:absolute; left:0; color:var(--cta); font-weight:900; }
 @media (max-width:800px){ .intro { grid-template-columns:1fr; } }
+/* click-toggled dropdown (overrides the old hover/focus rules) */
+.dd:hover .dd-menu, .dd:focus-within .dd-menu { display:none; }
+.dd.open .dd-menu { display:grid; }
+.dd-btn { background:none; border:0; font:inherit; font-weight:inherit; }
+.dd.open .dd-btn { background:rgba(255,255,255,.12); }
+.caret { transition:transform .2s; }
+.dd.open .caret { transform:rotate(-135deg) translate(-2px,-1px); }
 /* dropdown item hover: must beat the header nav hover rule (white text) */
 header.site nav .dd-menu a { color:var(--text); }
 header.site nav .dd-menu a:hover { background:#fff4dc; color:var(--primary); border-left-color:var(--accent); }
