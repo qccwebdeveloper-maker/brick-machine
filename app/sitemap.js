@@ -1,9 +1,9 @@
 import { site } from '../site.config';
-import { getTypes, getProducts, getSellers, productPath, sellerPath } from '../lib/data';
+import { getTypes, getProducts, productPath } from '../lib/data';
 
 export const dynamic = 'force-static';
 
 export default function sitemap() {
-  const urls = ['/', '/about-us/', '/contact-us/', '/manufacturers/', ...getTypes().map((t) => `/${t.slug}/`), ...getProducts().map(productPath), ...getSellers().map(sellerPath)];
+  const urls = ['/', '/about-us/', '/contact-us/', '/products/', ...getTypes().map((t) => `/${t.slug}/`), ...getProducts().map(productPath)];
   return urls.map((u) => ({ url: site.domain + u }));
 }

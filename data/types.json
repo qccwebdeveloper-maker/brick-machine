@@ -1,92 +1,72 @@
 [
-  {
-    "slug": "brick-making-machine",
-    "name": "Brick Making Machine",
-    "count": 180
-  },
-  {
-    "slug": "fly-ash-brick-making-machine",
-    "name": "Fly Ash Brick Making Machine",
-    "count": 451
-  },
-  {
-    "slug": "fully-automatic-brick-making-machine",
-    "name": "Fully Automatic Brick Making Machine",
-    "count": 95
-  },
-  {
-    "slug": "manual-brick-making-machine",
-    "name": "Manual Brick Making Machine",
-    "count": 76
-  },
-  {
-    "slug": "semi-automatic-brick-making-machine",
-    "name": "Semi Automatic Brick Making Machine",
-    "count": 49
-  },
-  {
-    "slug": "automatic-brick-making-vehicle",
-    "name": "Automatic Brick Making Vehicle",
-    "count": 2
-  },
-  {
-    "slug": "cement-brick-making-machine",
-    "name": "Cement Brick Making Machine",
-    "count": 195
-  },
-  {
-    "slug": "clay-brick-making-machine",
-    "name": "Clay Brick Making Machine",
-    "count": 100
-  },
-  {
-    "slug": "clc-brick-making-machine",
-    "name": "CLC Brick Making Machine",
-    "count": 44
-  },
-  {
-    "slug": "concrete-brick-making-machine",
-    "name": "Concrete Brick Making Machine",
-    "count": 112
-  },
-  {
-    "slug": "hollow-brick-machine",
-    "name": "Hollow Brick Machine",
-    "count": 84
-  },
-  {
-    "slug": "hydraulic-brick-making-machine",
-    "name": "Hydraulic Brick Making Machine",
-    "count": 100
-  },
-  {
-    "slug": "interlocking-brick-making-machine",
-    "name": "Interlocking Brick Making Machine",
-    "count": 142
-  },
-  {
-    "slug": "rotary-brick-machine",
-    "name": "Rotary Brick Machine",
-    "count": 9
-  },
-  {
-    "slug": "rotary-fly-ash-brick-making-machine",
-    "name": "Rotary fly ash brick making machine",
-    "count": 28
-  },
-  {
-    "slug": "brick-mold",
-    "name": "Brick Mold",
-    "count": 81
-  },
-  {
-    "slug": "brick-breaking-machine",
-    "name": "Brick Breaking Machine",
-    "count": 24
-  },
-  {
-    "slug": "brick-crusher",
-    "name": "Brick Crusher",
-    "count": 18
-  }
+ {
+  "slug": "concrete-block-making-machine",
+  "name": "Concrete Block Making Machine",
+  "count": 4
+ },
+ {
+  "slug": "interlocking-tiles-making-machine",
+  "name": "Interlocking Tiles Making Machine",
+  "count": 4
+ },
+ {
+  "slug": "interlocking-block-making-machine",
+  "name": "Interlocking Block Making Machine",
+  "count": 4
+ },
+ {
+  "slug": "paving-block-making-machine",
+  "name": "Paving Block Making Machine",
+  "count": 4
+ },
+ {
+  "slug": "vibrating-table",
+  "name": "Vibrating Table",
+  "count": 4
+ },
+ {
+  "slug": "paver-tiles-making-machine",
+  "name": "Paver Tiles Making Machine",
+  "count": 3
+ },
+ {
+  "slug": "hydraulic-paver-block-making-machine",
+  "name": "Hydraulic Paver Block Making Machine",
+  "count": 2
+ },
+ {
+  "slug": "interlocking-brick-making-machine",
+  "name": "Interlocking Brick Making Machine",
+  "count": 2
+ },
+ {
+  "slug": "manual-paver-block-making-machine",
+  "name": "Manual Paver Block Making Machine",
+  "count": 2
+ },
+ {
+  "slug": "d-moulding-hydraulic-machine",
+  "name": "D Moulding Hydraulic Machine",
+  "count": 2
+ },
+ {
+  "slug": "concrete-paver-block-machine",
+  "name": "Concrete Paver Block Machine",
+  "count": 1
+ },
+ {
+  "slug": "paver-block-vibrating-table",
+  "name": "Paver Block Vibrating Table",
+  "count": 1
+ },
+ {
+  "slug": "chequered-tile-moulds",
+  "name": "Chequered Tile Moulds",
+  "count": 1
+ },
+ {
+  "slug": "paver-block-hardener",
+  "name": "Paver Block Hardener",
+  "count": 1
+ }
 ]

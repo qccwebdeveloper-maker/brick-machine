@@ -3,16 +3,25 @@ import { useState } from 'react';
 
 export default function Gallery({ images, alt }) {
   const [i, setI] = useState(0);
-  if (!images.length) return <div className="card">No image</div>;
+  if (!images.length) return <div className="gal-main noimg">No image</div>;
+  const step = (d) => setI((n) => (n + d + images.length) % images.length);
   return (
     <div className="gallery">
-      <img className="main" src={images[i]} alt={alt} />
+      <div className="gal-main">
+        <img src={images[i]} alt={alt} />
+        {images.length > 1 && (
+          <>
+            <button type="button" className="gal-arrow l" onClick={() => step(-1)} aria-label="Previous image">‹</button>
+            <button type="button" className="gal-arrow r" onClick={() => step(1)} aria-label="Next image">›</button>
+          </>
+        )}
+      </div>
       {images.length > 1 && (
-        <div className="thumbs">
-          {images.map((src, k) => (
-            <img key={src} src={src} alt={`${alt} thumbnail ${k + 1}`} onClick={() => setI(k)} style={{ cursor: 'pointer', outline: k === i ? '2px solid var(--cta)' : 'none' }} />
+        <ul className="gal-thumbs">
+          {images.slice(0, 5).map((src, k) => (
+            <li key={src}><button type="button" onClick={() => setI(k)} aria-label={`Show image ${k + 1}`} aria-current={k === i}><img src={src} alt="" /></button></li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );

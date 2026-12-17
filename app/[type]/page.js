@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation';
 import { site } from '../../site.config';
 import { getTypes, getType, getProducts } from '../../lib/data';
-import ProductCard from '../../components/ProductCard';
-import EnquiryForm from '../../components/EnquiryForm';
-import Breadcrumbs from '../../components/Breadcrumbs';
+import { PageBanner } from '../../components/Modern';
+import { bannerImage } from '../../lib/about';
+import ProductsExplorer from '../../components/ProductsExplorer';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => getTypes().map((t) => ({ type: t.slug }));
@@ -12,22 +12,21 @@ export async function generateMetadata({ params }) {
   const t = getType((await params).type);
   if (!t) return {};
   return {
-    title: `${t.name} – Price, Manufacturers & Suppliers`,
-    description: `Browse ${t.count} ${t.name} listings with prices and specifications from verified manufacturers in India. Get quotes on ${site.name}.`,
+    title: `${t.name} – Price & Specifications`,
+    description: `Browse ${t.count} ${t.name} listings with prices and specifications from ${site.name}. Send a free enquiry.`,
+    alternates: { canonical: `/${t.slug}/` },
   };
 }
 
 export default async function TypePage({ params }) {
   const t = getType((await params).type);
   if (!t) notFound();
-  const products = getProducts(t.slug);
+  const products = getProducts();
   return (
-    <div className="wrap">
-      <Breadcrumbs items={[{ name: t.name }]} />
-      <h1>{t.name}</h1>
-      <p className="muted">{products.length} products from verified manufacturers and suppliers.</p>
-      <div className="grid-cards">{products.map((p) => <ProductCard key={p.id} p={p} />)}</div>
-      <div style={{ maxWidth: 480, margin: '0 auto' }}><EnquiryForm title={`Enquire about ${t.name}`} product={t.name} productType={t.name} /></div>
-    </div>
+    <>
+      <PageBanner eyebrow="Our products" title={t.name} subtitle={`${t.count} product${t.count > 1 ? 's' : ''} from ${site.name}.`}
+        crumbs={[{ name: 'Products', href: '/products/' }, { name: t.name }]} image={bannerImage()} />
+      <ProductsExplorer products={products} types={getTypes()} activeSlug={t.slug} />
+    </>
   );
 }
